@@ -1,9 +1,9 @@
-FROM node:22.12-alpine AS build
+FROM node:22-alpine AS build
 
 RUN apk update && \
     apk upgrade && \
     (apk add --no-cache libpng=1.6.55-r0 || apk upgrade libpng) && \
-    npm install -g npm@latest
+    npm install -g npm@11
 
 WORKDIR /app
 
