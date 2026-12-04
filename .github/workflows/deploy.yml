@@ -216,10 +216,15 @@ jobs:
 
       - name: Health Check
         run: |
+          # Check the real public URL. The old check hit http://<VM_HOST>:8000, which
+          # nginx answers with a 301 (www redirect is the default server) — and
+          # curl --fail treats a 301 as success, so a broken API still passed.
           echo "Waiting for app to be ready..."
           for i in $(seq 1 18); do
-            if curl --silent --fail http://${{ secrets.VM_HOST }}:8000/api/health; then
-              echo "Health check passed"
+            BODY=$(curl --silent --show-error --fail --location --max-time 10 \
+              https://vividvitablends.com/api/health || true)
+            if echo "$BODY" | grep -q '"status":"ok"'; then
+              echo "Health check passed: $BODY"
               exit 0
             fi
             echo "Attempt $i/18 failed, waiting 10s..."

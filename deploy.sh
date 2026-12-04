@@ -143,28 +143,54 @@ upstream frontend {
 }
 EOF
 
-# ── Switch nginx to new color (zero-downtime reload) ──────────────────────────
-NGINX_RUNNING=$(docker ps --filter "name=.*nginx.*" --filter "status=running" --format "{{.Names}}" 2>/dev/null | head -1 || true)
-
-if [ -n "$NGINX_RUNNING" ]; then
-  echo "Testing nginx config before reload..."
-  if $COMPOSE_CMD -f docker-compose.prod.yml exec -T nginx nginx -t 2>&1; then
-    echo "Reloading nginx → traffic now routed to backend-${NEW_COLOR}..."
-    $COMPOSE_CMD -f docker-compose.prod.yml exec -T nginx nginx -s reload
-    sleep 2
-  else
-    echo "Config test failed (stale container), recreating nginx..."
-    $COMPOSE_CMD -f docker-compose.prod.yml up -d --no-deps --force-recreate nginx
-    sleep 3
-  fi
-else
-  echo "Starting nginx..."
-  $COMPOSE_CMD -f docker-compose.prod.yml up -d --no-deps nginx
-fi
-
 # ── Update frontend ────────────────────────────────────────────────────────────
+# Done before the nginx switch: nginx resolves upstream hostnames at (re)load
+# time, so a frontend recreated afterwards could get an IP nginx doesn't know.
 echo "Updating frontend..."
 $COMPOSE_CMD -f docker-compose.prod.yml up -d --no-deps frontend
+
+# ── Switch nginx to new color ──────────────────────────────────────────────────
+# nginx/upstream.conf is bind-mounted as a single file. `git reset --hard` in the
+# deploy workflow replaces that file (new inode), and a running container keeps
+# seeing the OLD file — a plain reload then silently keeps the old upstream.
+# So only reload when the container actually sees the new upstream; otherwise
+# recreate nginx so it re-binds the current files.
+NGINX_RUNNING=$(docker ps --filter "name=.*nginx.*" --filter "status=running" --format "{{.Names}}" 2>/dev/null | head -1 || true)
+
+if [ -n "$NGINX_RUNNING" ] \
+  && $COMPOSE_CMD -f docker-compose.prod.yml exec -T nginx grep -q "server backend-${NEW_COLOR}:5000" /etc/nginx/upstream.conf 2>/dev/null \
+  && $COMPOSE_CMD -f docker-compose.prod.yml exec -T nginx nginx -t 2>&1; then
+  echo "Reloading nginx → traffic now routed to backend-${NEW_COLOR}..."
+  $COMPOSE_CMD -f docker-compose.prod.yml exec -T nginx nginx -s reload
+  sleep 2
+else
+  echo "nginx not running, has a stale view of upstream.conf, or failed config test — recreating nginx..."
+  $COMPOSE_CMD -f docker-compose.prod.yml up -d --no-deps --force-recreate nginx
+  sleep 3
+fi
+
+# ── Verify traffic reaches the new backend before stopping the old one ───────
+echo "Verifying /api/health through nginx..."
+ROUTED=""
+for i in $(seq 1 10); do
+  CODE=$(curl -s -o /dev/null -w "%{http_code}" \
+    -H "Host: vividvitablends.com" -H "X-Forwarded-Proto: https" \
+    http://localhost:8000/api/health || true)
+  if [ "$CODE" = "200" ]; then
+    ROUTED=1
+    break
+  fi
+  echo "  attempt $i/10: HTTP $CODE, retrying in 3s..."
+  sleep 3
+done
+
+if [ -z "$ROUTED" ]; then
+  echo "❌ nginx is not routing /api to backend-${NEW_COLOR}; keeping backend-${OLD_COLOR} running."
+  $COMPOSE_CMD -f docker-compose.prod.yml exec -T nginx cat /etc/nginx/upstream.conf 2>&1 || true
+  $COMPOSE_CMD -f docker-compose.prod.yml logs --tail=30 nginx 2>&1 || true
+  exit 1
+fi
+echo "✅ nginx → backend-${NEW_COLOR} verified"
 
 # ── Stop old backend ───────────────────────────────────────────────────────────
 echo "Stopping backend-${OLD_COLOR}..."
