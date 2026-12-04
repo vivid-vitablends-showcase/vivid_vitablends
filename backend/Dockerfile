@@ -1,9 +1,9 @@
-FROM node:22.12-alpine
+FROM node:22-alpine
 
 RUN apk update && \
     apk upgrade && \
     apk add --no-cache openssl curl && \
-    npm install -g npm@latest && \
+    npm install -g npm@11 && \
     addgroup -g 1001 -S nodejs && \
     adduser -S nodejs -u 1001 -G nodejs
 
