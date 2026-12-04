@@ -29,13 +29,13 @@ const Header = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-primary bg-primary/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-10">
         <button
           onClick={() => handleScroll("hero")}
-          className="font-display text-2xl font-bold text-amber-500"
+          className="font-display text-2xl font-bold text-white"
         >
-          Vivid <span className="text-amber-400">Vitablends</span>
+          Vivid <span className="text-accent">Vitablends</span>
         </button>
 
         {/* Desktop Nav */}
@@ -45,7 +45,7 @@ const Header = () => {
               <div key={link.label} className="group relative">
                 <Link
                   to={link.to}
-                  className="text-sm font-medium text-foreground/70 hover:text-accent"
+                  className="text-sm font-medium text-white/85 hover:text-accent"
                 >
                   {link.label}
                 </Link>
@@ -55,7 +55,7 @@ const Header = () => {
                       <Link
                         key={category.id}
                         to={`/products?category=${encodeURIComponent(category.name.toLowerCase())}`}
-                        className="block px-4 py-2.5 text-sm capitalize text-foreground/70 hover:bg-secondary hover:text-accent first:rounded-t-lg last:rounded-b-lg"
+                        className="block px-4 py-2.5 text-sm capitalize text-foreground/70 hover:bg-secondary hover:text-primary first:rounded-t-lg last:rounded-b-lg"
                       >
                         {category.name}
                       </Link>
@@ -67,7 +67,7 @@ const Header = () => {
               <Link
                 key={link.label}
                 to={link.to}
-                className="text-sm font-medium text-foreground/70 hover:text-accent"
+                className="text-sm font-medium text-white/85 hover:text-accent"
               >
                 {link.label}
               </Link>
@@ -75,7 +75,7 @@ const Header = () => {
               <button
                 key={link.label}
                 onClick={() => handleScroll(link.to)}
-                className="text-sm font-medium text-foreground/70 hover:text-accent"
+                className="text-sm font-medium text-white/85 hover:text-accent"
               >
                 {link.label}
               </button>
@@ -87,7 +87,7 @@ const Header = () => {
         <div className="flex items-center gap-3">
           <Link
             to="/cart"
-            className="relative rounded-lg p-2 text-foreground/70 hover:bg-secondary"
+            className="relative rounded-lg p-2 text-white hover:bg-white/10"
           >
             <ShoppingCart size={20} />
             {cartCount > 0 && (
@@ -98,7 +98,7 @@ const Header = () => {
           </Link>
 
           <button
-            className="rounded-lg p-2 text-foreground/70 md:hidden"
+            className="rounded-lg p-2 text-white md:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -107,13 +107,13 @@ const Header = () => {
       </div>
 
       {mobileOpen && (
-        <nav className="border-t border-border bg-card px-5 py-4 md:hidden">
+        <nav className="border-t border-white/10 bg-primary px-5 py-4 md:hidden">
           {navLinks.map((link) =>
             link.type === "route" ? (
               <Link
                 key={link.label}
                 to={link.to}
-                className="block py-3 text-sm font-medium text-foreground/70 hover:text-accent"
+                className="block py-3 text-sm font-medium text-white/85 hover:text-accent"
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
@@ -125,7 +125,7 @@ const Header = () => {
                   handleScroll(link.to);
                   setMobileOpen(false);
                 }}
-                className="block w-full py-3 text-left text-sm font-medium text-foreground/70 hover:text-accent"
+                className="block w-full py-3 text-left text-sm font-medium text-white/85 hover:text-accent"
               >
                 {link.label}
               </button>

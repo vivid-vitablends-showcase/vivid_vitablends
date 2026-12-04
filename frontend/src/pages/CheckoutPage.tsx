@@ -367,10 +367,10 @@ Please confirm availability & delivery time.
                   </span>
                 </div>
                 <div className="mb-4 flex justify-between text-sm">
-                  <span className="text-green-600">
+                  <span className="text-primary">
                     Discount (Orders above ₹1999)
                   </span>
-                  <span className="font-semibold text-green-600">
+                  <span className="font-semibold text-primary">
                     -₹ {discount}
                   </span>
                 </div>
@@ -386,7 +386,7 @@ Please confirm availability & delivery time.
             <div className="mt-6 space-y-3">
               <Button
                 onClick={handleWhatsAppOrder}
-                className="w-full rounded-full bg-green-600 text-white hover:bg-green-700"
+                className="w-full rounded-full bg-primary text-primary-foreground hover:bg-sage"
               >
                 Place Order on WhatsApp
               </Button>

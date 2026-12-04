@@ -6,7 +6,7 @@ export default {
     "./pages/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
     "./app/**/*.{ts,tsx}",
-    "./src/**/*.{ts,tsx}"
+    "./src/**/*.{ts,tsx}",
   ],
   prefix: "",
   theme: {
@@ -19,8 +19,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        display: ['Playfair Display', 'serif'],
+        sans: ["Inter", "sans-serif"],
+        display: ["Playfair Display", "serif"],
       },
 
       colors: {
@@ -84,6 +84,9 @@ export default {
         earthy: {
           green: "hsl(var(--earthy-green))",
         },
+
+        sage: "hsl(var(--sage))",
+        footer: "hsl(var(--footer))",
       },
 
       borderRadius: {
@@ -122,6 +125,6 @@ export default {
 
   plugins: [
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    require("tailwindcss-animate")
+    require("tailwindcss-animate"),
   ],
 } satisfies Config;

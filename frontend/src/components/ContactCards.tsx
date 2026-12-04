@@ -57,10 +57,10 @@ const ContactCards = () => {
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         {/* Heading */}
         <div className="mb-10 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-muted-foreground">
             Get in Touch
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-4xl">
+          <h2 className="mt-2 font-display text-3xl font-bold text-accent md:text-4xl">
             We'd Love to Hear from You
           </h2>
         </div>
@@ -75,10 +75,10 @@ const ContactCards = () => {
               rel="noopener noreferrer"
               className="card-hover flex flex-col items-center rounded-lg bg-card p-4 text-center transition-all md:p-8"
             >
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 md:h-14 md:w-14">
-                <c.icon size={20} className="text-accent md:size-[26px]" />
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-sage/15 md:h-14 md:w-14">
+                <c.icon size={20} className="text-sage md:size-[26px]" />
               </div>
-              <h3 className="font-serif text-sm font-bold text-foreground md:text-lg">
+              <h3 className="font-serif text-sm font-bold text-primary md:text-lg">
                 {c.label}
               </h3>
             </a>
@@ -87,7 +87,7 @@ const ContactCards = () => {
 
         {/* Review Form */}
         <div className="mx-auto mt-16 max-w-3xl rounded-xl bg-card p-8 shadow-sm">
-          <h3 className="mb-6 text-center font-display text-2xl font-bold text-foreground">
+          <h3 className="mb-6 text-center font-display text-2xl font-bold text-accent">
             Leave Us a Message
           </h3>
 
@@ -152,7 +152,7 @@ const ContactCards = () => {
             <button
               type="submit"
               disabled={!isFormValid || mutation.isPending}
-              className="w-full rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-sage disabled:cursor-not-allowed disabled:opacity-50"
             >
               {mutation.isPending ? "Submitting..." : "Submit Message"}
             </button>

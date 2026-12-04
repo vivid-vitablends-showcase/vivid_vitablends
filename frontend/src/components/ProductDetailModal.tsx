@@ -65,21 +65,21 @@ const ProductDetailModal = ({
 
                 {/* Stock badge */}
                 {isOutOfStock && (
-                  <span className="absolute right-4 top-4 rounded-lg bg-red-500 px-3 py-1 text-xs font-bold text-white shadow">
+                  <span className="absolute right-4 top-4 rounded-lg bg-accent px-3 py-1 text-xs font-bold text-primary shadow">
                     Out of Stock
                   </span>
                 )}
 
                 {/* Discount badge */}
                 {!isOutOfStock && discount && (
-                  <span className="absolute left-4 top-4 rounded-lg bg-green-600 px-3 py-1 text-xs font-bold text-white shadow">
+                  <span className="absolute left-4 top-4 rounded-lg bg-primary px-3 py-1 text-xs font-bold text-white shadow">
                     {discount}% OFF
                   </span>
                 )}
 
                 {/* Custom badge */}
                 {product.badge && (
-                  <span className="absolute left-4 top-4 rounded-lg bg-warm-gold px-3 py-1 text-xs font-bold text-white shadow">
+                  <span className="absolute left-4 top-4 rounded-lg bg-primary px-3 py-1 text-xs font-bold text-white shadow">
                     {product.badge}
                   </span>
                 )}
@@ -105,7 +105,7 @@ const ProductDetailModal = ({
                 {/* Price block */}
                 <div className="rounded-xl bg-card p-4 shadow-sm">
                   <div className="flex flex-wrap items-baseline gap-3">
-                    <span className="text-3xl font-bold text-green-600">
+                    <span className="text-3xl font-bold text-primary">
                       ₹{product.price.toLocaleString("en-IN")}
                     </span>
                     {product.originalPrice &&
@@ -114,7 +114,7 @@ const ProductDetailModal = ({
                           <span className="text-base text-muted-foreground line-through">
                             ₹{product.originalPrice.toLocaleString("en-IN")}
                           </span>
-                          <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-bold text-green-700">
+                          <span className="rounded-full bg-accent/20 px-2.5 py-0.5 text-xs font-bold text-primary">
                             Save ₹
                             {(
                               product.originalPrice - product.price
@@ -133,8 +133,8 @@ const ProductDetailModal = ({
                       </>
                     ) : (
                       <>
-                        <CheckCircle2 size={14} className="text-green-600" />
-                        <span className="text-xs font-medium text-green-600">
+                        <CheckCircle2 size={14} className="text-sage" />
+                        <span className="text-xs font-medium text-primary">
                           In Stock
                         </span>
                       </>
@@ -157,7 +157,7 @@ const ProductDetailModal = ({
                   <button
                     onClick={handleBuyNow}
                     disabled={isOutOfStock}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-warm-gold py-3.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-amber-600 hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-sage hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Zap size={15} />
                     {isOutOfStock ? "Out of Stock" : "Buy Now"}
@@ -165,7 +165,7 @@ const ProductDetailModal = ({
                   <button
                     onClick={handleAddToCart}
                     disabled={isOutOfStock}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-warm-gold py-3.5 text-sm font-semibold text-warm-gold transition-all hover:bg-warm-gold hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-primary py-3.5 text-sm font-semibold text-primary transition-all hover:bg-primary hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <ShoppingCart size={15} />
                     Add to Cart

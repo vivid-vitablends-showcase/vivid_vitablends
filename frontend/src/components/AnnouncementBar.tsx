@@ -6,10 +6,7 @@ const AnnouncementBar = () => {
     <div className="bg-accent overflow-hidden py-2">
       <div className="announcement-scroll flex whitespace-nowrap">
         {[...Array(4)].map((_, i) => (
-          <span
-            key={i}
-            className="mx-8 text-sm font-medium text-accent-foreground"
-          >
+          <span key={i} className="mx-8 text-sm font-semibold text-primary">
             {text}
           </span>
         ))}

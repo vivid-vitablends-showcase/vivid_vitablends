@@ -66,7 +66,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
           <p className="mb-4 text-muted-foreground">{product.description}</p>
 
           <div className="mb-4">
-            <span className="text-lg font-bold text-green-600">
+            <span className="text-lg font-bold text-primary">
               ₹{product.price}
             </span>
             {product.originalPrice && product.originalPrice > product.price && (

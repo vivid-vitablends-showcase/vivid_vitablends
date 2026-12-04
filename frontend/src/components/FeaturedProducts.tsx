@@ -63,10 +63,10 @@ const FeaturedProducts = () => {
       <div className="mx-auto max-w-7xl">
         {/* Heading */}
         <div className="mb-12 text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">
+          <p className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
             Handpicked For You
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold text-foreground md:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-bold text-primary md:text-4xl">
             Featured Products
           </h2>
         </div>
@@ -86,7 +86,7 @@ const FeaturedProducts = () => {
             {featured.map((product) => (
               <div key={product.id} className="w-full flex-shrink-0 px-4">
                 <div
-                  className="group relative overflow-hidden rounded-2xl bg-card shadow-sm transition hover:shadow-xl cursor-pointer"
+                  className="group relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:shadow-xl cursor-pointer"
                   onClick={() => setSelectedProduct(product)}
                 >
                   {product.badge && (
@@ -112,7 +112,7 @@ const FeaturedProducts = () => {
                       {product.description}
                     </p>
 
-                    <div className="mb-5 text-xl font-bold text-accent">
+                    <div className="mb-5 text-xl font-bold text-primary">
                       ₹{product.price}
                       {product.originalPrice &&
                         product.originalPrice > product.price && (
@@ -150,7 +150,7 @@ const FeaturedProducts = () => {
           {featured.map((product) => (
             <div
               key={product.id}
-              className="group relative overflow-hidden rounded-2xl bg-card shadow-sm transition hover:shadow-xl cursor-pointer"
+              className="group relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:shadow-xl cursor-pointer"
               onClick={() => setSelectedProduct(product)}
             >
               {product.badge && (
@@ -174,7 +174,7 @@ const FeaturedProducts = () => {
                   {product.description}
                 </p>
 
-                <div className="mb-5 text-xl font-bold text-accent">
+                <div className="mb-5 text-xl font-bold text-primary">
                   ₹{product.price}
                   {product.originalPrice &&
                     product.originalPrice > product.price && (

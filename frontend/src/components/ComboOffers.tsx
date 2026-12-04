@@ -36,10 +36,10 @@ const ComboOffers = () => {
     <section id="combos" className="section-padding bg-secondary">
       <div className="mx-auto max-w-7xl">
         <div className="mb-0 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-muted-foreground">
             Bundle & Save
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-4xl">
+          <h2 className="mt-2 font-display text-3xl font-bold text-primary md:text-4xl">
             Combo Offers
           </h2>
         </div>
@@ -78,12 +78,12 @@ const ComboOffers = () => {
 
                   {/* Savings */}
                   {savings && (
-                    <span className="mb-3 inline-block w-fit rounded-md bg-green-100 px-3 py-1 text-xs font-bold text-green-600">
+                    <span className="mb-3 inline-block w-fit rounded-md bg-sage/15 px-3 py-1 text-xs font-bold text-primary">
                       Save ₹{savings}
                     </span>
                   )}
 
-                  <h3 className="font-display text-2xl font-bold text-foreground">
+                  <h3 className="font-display text-2xl font-bold text-primary">
                     {combo.name}
                   </h3>
 
@@ -92,7 +92,7 @@ const ComboOffers = () => {
                   </p>
 
                   <div className="mt-4 flex items-center gap-3">
-                    <span className="text-2xl font-bold text-accent">
+                    <span className="text-2xl font-bold text-primary">
                       ₹{combo.price}
                     </span>
 
@@ -106,7 +106,7 @@ const ComboOffers = () => {
                   <div className="mt-6 flex gap-3">
                     <button
                       onClick={(e) => handleBuyNow(e, combo)}
-                      className="flex-1 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-110 active:scale-95"
+                      className="flex-1 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-sage active:scale-95"
                     >
                       Buy Now
                     </button>
