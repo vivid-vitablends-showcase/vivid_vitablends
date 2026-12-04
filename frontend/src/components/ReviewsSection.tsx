@@ -33,10 +33,10 @@ const ReviewsSection = () => {
     <section className="section-padding bg-background overflow-hidden">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-muted-foreground">
             What Our Customers Say
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-4xl">
+          <h2 className="mt-2 font-display text-3xl font-bold text-primary md:text-4xl">
             Customer Reviews
           </h2>
           <Button
@@ -67,7 +67,7 @@ const ReviewsSection = () => {
                       <Star
                         key={i}
                         size={18}
-                        className="fill-yellow-400 text-yellow-400"
+                        className="fill-accent text-accent"
                       />
                     ))}
                   </div>

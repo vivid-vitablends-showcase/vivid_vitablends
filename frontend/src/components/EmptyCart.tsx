@@ -26,7 +26,7 @@ export const EmptyCart = (): JSX.Element => {
 
       <Button
         onClick={handleShopClick}
-        className="bg-gradient-to-r from-orange-500 to-orange-400 px-8 py-6 text-base font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105"
+        className="bg-primary hover:bg-sage px-8 py-6 text-base font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105"
       >
         Start Shopping
       </Button>

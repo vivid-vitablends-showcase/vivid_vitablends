@@ -20,14 +20,14 @@ const PremiumPickles = () => {
         >
           <ShoppingCart size={22} />
           {cartCount > 0 && (
-            <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white">
+            <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
               {cartCount}
             </span>
           )}
         </button>
       </div>
 
-      <section className="relative bg-gradient-to-r from-orange-600 to-red-500 text-white">
+      <section className="relative bg-gradient-to-r from-primary to-footer text-white">
         <button
           onClick={() => navigate(-1)}
           className="absolute left-4 top-4 flex items-center gap-2  text-sm font-medium text-foreground  hover:bg-white transition"

@@ -29,7 +29,7 @@ const CategoryGrid = () => {
             {[1, 2].map((i) => (
               <div
                 key={i}
-                className="h-[220px] md:h-[450px] animate-pulse bg-gray-200 rounded-xl"
+                className="h-[220px] md:h-[450px] animate-pulse bg-muted rounded-xl"
               />
             ))}
           </div>

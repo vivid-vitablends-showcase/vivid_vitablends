@@ -26,12 +26,12 @@ const BrandPromise = () => {
               className={`card-hover flex flex-col items-center rounded-lg bg-card p-4 text-center md:p-8`}
             >
               {/* Smaller icon container on mobile */}
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 md:h-14 md:w-14">
-                <p.icon size={20} className="text-accent md:size-[28px]" />
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-sage/15 md:h-14 md:w-14">
+                <p.icon size={20} className="text-sage md:size-[28px]" />
               </div>
 
               {/* Smaller title on mobile */}
-              <h3 className="font-display mb-0 text-sm font-bold text-foreground md:text-lg">
+              <h3 className="font-display mb-0 text-sm font-bold text-primary md:text-lg">
                 {p.title}
               </h3>
 

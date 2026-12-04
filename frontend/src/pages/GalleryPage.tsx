@@ -64,27 +64,27 @@ const GalleryPage = () => {
       <Header />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-amber-950 via-amber-900 to-stone-900 py-20 px-6 text-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-footer via-primary to-footer py-20 px-6 text-center">
         <div
           className="absolute inset-0 opacity-10"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 20% 50%, #f0c060 0%, transparent 50%), radial-gradient(circle at 80% 20%, #d4aa50 0%, transparent 40%)",
+              "radial-gradient(circle at 20% 50%, #c6a66b 0%, transparent 50%), radial-gradient(circle at 80% 20%, #82977c 0%, transparent 40%)",
           }}
         />
         <button
           onClick={() => navigate("/")}
-          className="absolute left-6 top-6 text-amber-300/70 hover:text-amber-300 text-sm flex items-center gap-1 transition-colors"
+          className="absolute left-6 top-6 text-accent/80 hover:text-accent text-sm flex items-center gap-1 transition-colors"
         >
           <ChevronLeft size={16} /> Home
         </button>
-        <p className="text-xs tracking-[0.4em] uppercase text-amber-400/80 mb-3">
+        <p className="text-xs tracking-[0.4em] uppercase text-accent/90 mb-3">
           Visual Collection
         </p>
-        <h1 className="font-display text-5xl md:text-6xl font-bold text-amber-100 mb-4">
+        <h1 className="font-display text-5xl md:text-6xl font-bold text-white mb-4">
           Our Gallery
         </h1>
-        <p className="text-amber-300/60 text-sm max-w-md mx-auto">
+        <p className="text-white/70 text-sm max-w-md mx-auto">
           Handcrafted with love — See the Freshness. Feel the Quality.
         </p>
       </section>

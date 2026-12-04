@@ -85,7 +85,7 @@ const VideoSection = () => {
           <div className="relative">
             <div
               ref={videoRef}
-              className="overflow-hidden rounded-2xl border-2 border-amber-400 shadow-xl"
+              className="overflow-hidden rounded-2xl border-2 border-accent shadow-xl"
             >
               <video
                 src={advideo}
@@ -103,14 +103,14 @@ const VideoSection = () => {
           <div className="text-center lg:text-left">
             <p
               ref={labelRef}
-              className="text-sm font-semibold tracking-[0.35em] text-accent uppercase"
+              className="text-sm font-semibold tracking-[0.35em] text-muted-foreground uppercase"
             >
               Products are
             </p>
 
             <h2
               ref={headingRef}
-              className="mt-4 font-display text-4xl lg:text-5xl font-semibold text-foreground leading-tight"
+              className="mt-4 font-display text-4xl lg:text-5xl font-semibold text-accent leading-tight"
             >
               Made with Love,
               <br />
@@ -119,7 +119,7 @@ const VideoSection = () => {
 
             <div
               ref={dividerRef}
-              className="w-16 h-[3px] bg-amber-500 mt-6 mb-6"
+              className="w-16 h-[3px] bg-primary mt-6 mb-6"
             ></div>
 
             <p
@@ -134,7 +134,7 @@ const VideoSection = () => {
             <div className="mt-8 flex flex-col lg:flex-row lg:items-center gap-6">
               <Link
                 to="/products"
-                className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-3 rounded-full shadow-lg transition text-center"
+                className="bg-primary hover:bg-sage text-primary-foreground font-semibold px-8 py-3 rounded-full shadow-lg transition text-center"
               >
                 SHOP NOW →
               </Link>

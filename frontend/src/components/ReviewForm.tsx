@@ -69,7 +69,7 @@ export const ReviewForm = () => {
                   key={star}
                   className={`h-6 w-6 cursor-pointer transition ${
                     star <= (rating || 0)
-                      ? "fill-yellow-400 text-yellow-400"
+                      ? "fill-accent text-accent"
                       : "text-gray-300"
                   }`}
                   onClick={() =>

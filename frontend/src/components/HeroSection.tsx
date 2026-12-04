@@ -173,7 +173,7 @@ const HeroSection = () => {
 
       {/* ================= COLLECTIONS ================= */}
       <div className="py-8 md:py-10 px-4">
-        <h2 className="text-center text-xl md:text-3xl font-bold text-foreground">
+        <h2 className="text-center text-xl md:text-3xl font-bold text-primary">
           Our Collections
         </h2>
 

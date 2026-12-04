@@ -132,7 +132,7 @@ const CartPage = () => {
             <div className="hidden lg:block w-[380px] flex-shrink-0">
               <div className="sticky top-24 rounded-3xl bg-white p-6 shadow-sm border border-gray-100">
                 <h3 className="mb-6 text-xl font-bold text-gray-900 flex items-center gap-2">
-                  <ShoppingBag size={20} className="text-yellow-500" />
+                  <ShoppingBag size={20} className="text-sage" />
                   Order Summary
                 </h3>
 
@@ -165,7 +165,7 @@ const CartPage = () => {
                     </span>
                   </div>
                   {discount > 0 && (
-                    <div className="flex justify-between text-green-600">
+                    <div className="flex justify-between font-semibold text-primary">
                       <span>Discount (Orders above ₹1999)</span>
                       <span className="font-medium">-₹ {discount}</span>
                     </div>
@@ -185,7 +185,7 @@ const CartPage = () => {
 
                 <Button
                   onClick={() => navigate("/checkout")}
-                  className="w-full h-14 rounded-xl bg-yellow-400 text-black hover:bg-yellow-500 text-base font-bold transition-colors shadow-sm"
+                  className="w-full h-14 rounded-xl bg-primary text-primary-foreground hover:bg-sage text-base font-bold transition-colors shadow-sm"
                 >
                   Proceed to Checkout
                 </Button>
@@ -212,7 +212,7 @@ const CartPage = () => {
 
                 <Button
                   onClick={() => navigate("/checkout")}
-                  className="h-12 px-8 rounded-xl bg-yellow-400 text-black hover:bg-yellow-500 font-bold shadow-sm"
+                  className="h-12 px-8 rounded-xl bg-primary text-primary-foreground hover:bg-sage font-bold shadow-sm"
                 >
                   Checkout
                 </Button>
@@ -232,7 +232,7 @@ const CartPage = () => {
                 >
                   <div className="flex items-center justify-between p-6 border-b border-gray-100">
                     <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-                      <ShoppingBag size={20} className="text-yellow-500" />
+                      <ShoppingBag size={20} className="text-sage" />
                       Order Details
                     </h3>
                     <button
@@ -284,7 +284,7 @@ const CartPage = () => {
                         </span>
                       </div>
                       {discount > 0 && (
-                        <div className="flex justify-between text-sm text-green-600">
+                        <div className="flex justify-between text-sm font-semibold text-primary">
                           <span>Discount (Orders &gt; ₹1999)</span>
                           <span className="font-medium">-₹ {discount}</span>
                         </div>
@@ -309,7 +309,7 @@ const CartPage = () => {
                         setShowDetails(false);
                         navigate("/checkout");
                       }}
-                      className="w-full h-14 rounded-xl bg-yellow-400 text-black hover:bg-yellow-500 text-base font-bold transition-colors shadow-sm"
+                      className="w-full h-14 rounded-xl bg-primary text-primary-foreground hover:bg-sage text-base font-bold transition-colors shadow-sm"
                     >
                       Proceed to Checkout
                     </Button>

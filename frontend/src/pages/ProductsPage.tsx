@@ -106,7 +106,7 @@ const ProductsPage = () => {
   return (
     <main className="min-h-screen bg-secondary">
       {/* ================= TOP BAR ================= */}
-      <div className="sticky top-0 z-50 bg-gradient-to-r from-warm-gold to-amber-600 px-4 py-3 shadow-lg md:px-10">
+      <div className="sticky top-0 z-50 bg-primary px-4 py-3 shadow-lg md:px-10">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <button
             onClick={() => navigate("/")}
@@ -127,7 +127,7 @@ const ProductsPage = () => {
           >
             <ShoppingCart size={20} />
             {cartCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white shadow-md">
+              <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-primary shadow-md">
                 {cartCount}
               </span>
             )}
@@ -174,7 +174,7 @@ const ProductsPage = () => {
                   onClick={() => handleCategoryChange(cat.value)}
                   className={`rounded-xl px-3 py-2 text-xs font-medium transition-all capitalize md:px-4 md:text-sm ${
                     activeCategory === cat.value
-                      ? "bg-warm-gold text-white shadow-md scale-105"
+                      ? "bg-primary text-white shadow-md scale-105"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted"
                   }`}
                 >
@@ -219,7 +219,7 @@ const ProductsPage = () => {
                         loading="lazy"
                       />
                       {isOutOfStock && (
-                        <span className="absolute top-2 right-2 bg-red-500 text-white text-[8px] md:text-xs font-bold px-2 py-1 rounded">
+                        <span className="absolute top-2 right-2 bg-accent text-primary text-[8px] md:text-xs font-bold px-2 py-1 rounded">
                           Out of Stock
                         </span>
                       )}
@@ -233,7 +233,7 @@ const ProductsPage = () => {
                       {product.description}
                     </p>
 
-                    <p className="mb-3 text-sm font-bold text-green-600 md:mb-4 md:text-base">
+                    <p className="mb-3 text-sm font-bold text-primary md:mb-4 md:text-base">
                       ₹{product.price}
                       {product.originalPrice &&
                         product.originalPrice > product.price && (
@@ -250,7 +250,7 @@ const ProductsPage = () => {
                           handleBuyNow(product);
                         }}
                         disabled={isOutOfStock}
-                        className="flex-1 rounded-lg bg-warm-gold px-3 py-2 text-[10px] font-semibold text-white transition-all hover:bg-amber-600 active:scale-95 md:text-xs disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-warm-gold"
+                        className="flex-1 rounded-lg bg-primary px-3 py-2 text-[10px] font-semibold text-white transition-all hover:bg-sage active:scale-95 md:text-xs disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-primary"
                       >
                         {isOutOfStock ? "Out of Stock" : "Buy Now"}
                       </button>
@@ -261,7 +261,7 @@ const ProductsPage = () => {
                           handleAddToCart(product);
                         }}
                         disabled={isOutOfStock}
-                        className="flex-1 rounded-lg border-2 border-warm-gold px-3 py-2 text-[10px] font-semibold text-warm-gold transition-all hover:bg-warm-gold hover:text-white active:scale-95 md:text-xs disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-warm-gold"
+                        className="flex-1 rounded-lg border-2 border-primary px-3 py-2 text-[10px] font-semibold text-primary transition-all hover:bg-primary hover:text-white active:scale-95 md:text-xs disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-primary"
                       >
                         Add to Cart
                       </button>
